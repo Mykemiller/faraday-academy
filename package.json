@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "catalog:generate": "node scripts/generate-catalog.mjs",
     "check:links": "node scripts/check-player-links.mjs",
-    "check:masthead": "node lib/faraday-masthead/check-drift.mjs"
+    "check:masthead": "node lib/faraday-masthead/check-drift.mjs",
+    "smoke:gate": "node scripts/faraday-gate-proxy-smoke.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",

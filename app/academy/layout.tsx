@@ -21,6 +21,10 @@ import AcademyFrame from "@/components/AcademyFrame";
 //
 // When the gate closes, GatePage renders alone: it wears the same shared masthead (faraday-gate 1.1.0
 // renders it from the vendored lib/faraday-masthead).
+//
+// FDY-591 (ADM-1.7i): proxy.ts now makes the same decision BEFORE this layout or the page renders and
+// rewrites a refused visitor to app/%5Ffaraday-gate (the page's RSC payload would otherwise still stream,
+// because the layout and page render in parallel). This check stays as defense in depth.
 export default async function AcademyLayout({ children }: { children: React.ReactNode }) {
   await connection();
   const gate = await guardAcademy({ cookieHeader: (await headers()).get("cookie") });
